@@ -68,17 +68,115 @@
             font-weight: bold;
             white-space: pre-line;
         }
+
+        /* Botão discreto no canto */
+        .botao-extra {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: auto;
+            padding: 10px 16px;
+            background-color: #343a40;
+            border-radius: 50px;
+            font-size: 14px;
+        }
+
+        /* Pop-up */
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background-color: #0006;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .popup-conteudo {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 4px 12px #0003;
+        }
+
+        .popup-conteudo h3 {
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .popup-conteudo input {
+            margin-top: 10px;
+        }
+
+        .popup-conteudo button {
+            margin-top: 5px;
+        }
+
+        .fechar {
+            background-color: #6c757d;
+            margin-top: 10px !important;
+        }
+
+        #resultadoPopup {
+            margin-top: 15px;
+            font-weight: bold;
+            white-space: pre-line;
+        }
+
+        /* Carta antiga */
+        #resultadoPopup.carta {
+            font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+            font-size: 23px;
+            font-weight: normal;
+            color: #5b3924;
+            text-align: left;
+            line-height: 1.7;
+            padding: 20px;
+            background-color: #f3e3c2;
+            border: 1px solid #c5a572;
+            border-radius: 8px;
+            box-shadow: inset 0 0 20px #8b6b3d33;
+        }
+
+        .popup-conteudo.carta-aberta {
+            max-width: 600px;
+            background-color: #ead8b5;
+            border: 2px solid #a88b5c;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
     </style>
 </head>
 
 <body>
 
     <div class="container">
-        <input type="password" id="senha" maxlength="4">
+        <input type="password" id="senha" maxlength="4" inputmode="numeric">
 
         <button onclick="verificarSenha()">Verificar</button>
 
         <p id="resultado"></p>
+    </div>
+
+    <!-- Botão no canto da tela -->
+    <button class="botao-extra" onclick="abrirPopup()">?</button>
+
+    <!-- Pop-up da frase -->
+    <div class="popup" id="popup">
+        <div class="popup-conteudo">
+            <h3>Digite a frase</h3>
+
+            <input type="text" id="frase" placeholder="Digite a frase aqui">
+
+            <button onclick="verificarFrase()">Verificar</button>
+
+            <p id="resultadoPopup"></p>
+
+            <button class="fechar" onclick="fecharPopup()">Fechar</button>
+        </div>
     </div>
 
     <script>
@@ -89,9 +187,43 @@
             if (senha === "0512") {
                 resultado.textContent = "CHURRASQUEIRA";
                 resultado.style.color = "#198754";
-            } else {
-                resultado.textContent = "Senha incorreta!\n Leia a pista atentamente.";
+            } 
+            else if (senha === "8236") {
+                resultado.textContent = "QUADRA";
+                resultado.style.color = "#198754";
+            } 
+            else {
+                resultado.textContent = "Senha incorreta!\nLeia a pista atentamente.";
                 resultado.style.color = "#dc3545";
+            }
+        }
+
+        function abrirPopup() {
+            document.getElementById("popup").style.display = "flex";
+        }
+
+        function fecharPopup() {
+            document.getElementById("popup").style.display = "none";
+        }
+
+        function verificarFrase() {
+            const frase = document.getElementById("frase").value.trim().toLowerCase();
+            const resultado = document.getElementById("resultadoPopup");
+            const conteudo = document.querySelector(".popup-conteudo");
+
+            if (frase === "tudo que preciso eu tenho bem aqui") {
+                resultado.textContent = `Muito bem!
+
+Parece que enfim conseguiram chegar no final de sua jornada, mas ainda há um último destino, no covil do mágico, o seu canto mais íntimo, mais aconchegante, onde o mesmo não cessa de repousar. É onde o mesmo já viveu incontáveis aventuras, sem na verdade sentir na pele nenhuma delas. Devem procurar o abrigo do mágico, onde dos intempéries ele se refugia, e da fadiga se defende, sim, logo abaixo estará então, o tão sonhado tesouro.`;
+
+                resultado.className = "carta";
+                conteudo.classList.add("carta-aberta");
+            } 
+            else {
+                resultado.textContent = "Frase incorreta!";
+                resultado.style.color = "#dc3545";
+                resultado.className = "";
+                conteudo.classList.remove("carta-aberta");
             }
         }
     </script>
