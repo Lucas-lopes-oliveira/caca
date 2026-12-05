@@ -148,6 +148,13 @@
             max-height: 90vh;
             overflow-y: auto;
         }
+        #resultadoPopup video {
+            width: 100%;
+            max-height: 65vh;
+            border-radius: 8px;
+            margin-top: 15px;
+            background: #000;
+        }
     </style>
 </head>
 
@@ -209,21 +216,17 @@
         function verificarFrase() {
             const frase = document.getElementById("frase").value.trim().toLowerCase();
             const resultado = document.getElementById("resultadoPopup");
-            const conteudo = document.querySelector(".popup-conteudo");
 
             if (frase === "tudo que preciso eu tenho bem aqui") {
-                resultado.textContent = `Muito bem!
-
-Parece que enfim conseguiram chegar no final de sua jornada, mas ainda há um último destino, no covil do mágico, o seu canto mais íntimo, mais aconchegante, onde o mesmo não cessa de repousar. É onde o mesmo já viveu incontáveis aventuras, sem na verdade sentir na pele nenhuma delas. Devem procurar o abrigo do mágico, onde dos intempéries ele se refugia, e da fadiga se defende, sim, logo abaixo estará então, o tão sonhado tesouro.`;
-
-                resultado.className = "carta";
-                conteudo.classList.add("carta-aberta");
-            } 
-            else {
+                resultado.innerHTML = `
+                    <video controls autoplay playsinline>
+                        <source src="video-final.mp4" type="video/mp4">
+                        Seu navegador não suporta a reprodução de vídeos.
+                    </video>
+                `;
+            } else {
                 resultado.textContent = "Frase incorreta!";
                 resultado.style.color = "#dc3545";
-                resultado.className = "";
-                conteudo.classList.remove("carta-aberta");
             }
         }
     </script>
